@@ -58,7 +58,7 @@ Compiled figures and tables for the thesis, in manuscript order, each with its c
 
 ![Figure 2.9](figures/fig_2_9_speckle.png)
 
-*Figure 2.9. The same location (cell 31320, EPSG:5070) classified by each embedding configuration (v2 to v6), from the current 180-cell temporally-matched classifications, colored with the standard 10-class palette. Each panel is annotated with its neighbor-change value (fraction of horizontally-adjacent, both-valid pixel pairs whose class differs), computed over all 180 current cells: v2 0.085, v3 0.084, v4 0.155, v5 0.093, v6 0.801. Baseline-preserving configurations (v2, v3, v5) produce contiguous patches, v4 is grainier, and v6 is salt-and-pepper. A 1 km scale bar is on the v2 panel.*
+*Figure 2.9. The same location (cell 31320, EPSG:5070) classified by each embedding configuration (v2 to v6), from the current 180-cell temporally-matched classifications, colored with the standard 10-class palette. Each panel is annotated with its neighbor-change value (fraction of horizontally-adjacent, both-valid pixel pairs whose class differs), computed over all 180 current cells: v2 0.085, v3 0.084, v4 0.155, v5 0.093, v6 0.801. Baseline-preserving configurations (v2, v3, v5) produce contiguous patches, v4 is grainier, and v6 is salt-and-pepper. A 1 km scale bar is on the v2 panel. Table S3 (map speckle) has since been regenerated on the common 168-cell set (reference, v2-v6, and spec_all together); its values differ slightly from the 180-cell per-panel annotations above, so the two are on different bases and should not be quoted interchangeably.*
 
 #### Figure 2.10. Training-cap sensitivity for the change classes
 
@@ -557,17 +557,19 @@ Supplementary numbering is provisional and grouped by chapter (S2.x for Chapter 
 
 *Table S2. Overall accuracy and macro-F1 sensitivity across 100 random pick-one-interpretation-per-location draws, per version, on the earlier 154-location snapshot.*
 
-#### Table S3. Map speckle (neighbor-change) by variant
+#### Table S3. Map speckle (neighbor-change) by source
 
-| Source | Neighbor-change | Pooled OA | Valid pixel pairs |
+| Source | Neighbor-change | Valid pixel pairs | N cells |
 | --- | --- | --- | --- |
-| v2 | 0.085 | 0.659 | 20382432 |
-| v3 | 0.084 | 0.635 | 20382432 |
-| v4 | 0.155 | 0.245 | 20382432 |
-| v5 | 0.093 | 0.594 | 20382432 |
-| v6 | 0.801 | 0.13 | 20382432 |
+| reference | 0.098 | 18980133 | 168 |
+| v2 | 0.085 | 19023312 | 168 |
+| v3 | 0.084 | 19023312 | 168 |
+| v4 | 0.153 | 19023312 | 168 |
+| v5 | 0.092 | 19023312 | 168 |
+| v6 | 0.799 | 19023312 | 168 |
+| spec_all | 0.135 | 18736519 | 168 |
 
-*Table S3. Map speckle by source: neighbor-change (fraction of adjacent valid pixel pairs whose class differs), pooled overall accuracy, and valid pixel-pair count.*
+*Table S3. Map speckle by source: neighbor-change (fraction of horizontally-adjacent, both-valid pixel pairs whose class differs) on the common 168-cell set (the 180 adjudicated cells minus the 12 cells where spec_all is entirely nodata), so the reference, every embedding variant, and spec_all share the identical basis.*
 
 #### Table S4. Design-based pooled 5-class metrics
 

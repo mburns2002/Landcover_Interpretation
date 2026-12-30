@@ -325,22 +325,26 @@ def s_dedup():
 
 
 def s_speckle():
-    d = pd.read_csv(f"{R}/model_comparison_current/model_speckle.csv")
+    d = pd.read_csv(f"{R}/neighbor_change_check/neighbor_change_168cells.csv")
+    label = {"interpreted": "reference", "v2": "v2", "v3": "v3", "v4": "v4", "v5": "v5",
+             "v6": "v6", "spec_all": "spec_all"}
+    order = ["interpreted", "v2", "v3", "v4", "v5", "v6", "spec_all"]
+    d = d.set_index("source").loc[order].reset_index()
     out = pd.DataFrame({
-        "Source": d.version,
+        "Source": d.source.map(label),
         "Neighbor-change": d.neighbor_change.map(r),
-        "Pooled OA": d.pooled_OA.map(r),
-        "Valid pixel pairs": d.valid_pairs.astype("int64")})
-    note = ("Map speckle per embedding variant on the current pipeline: neighbor-change is the "
-            "fraction of horizontally-adjacent, both-valid pixel pairs whose class differs, computed "
-            "over the current 180 per-bracket adjudicated cells (coverage 1.0, the cells are fully "
-            "classified). Low is smooth, high is per-pixel speckle. Pooled OA is the current pooled "
-            "overall accuracy against the adjudicated reference, so the table shows the speckle "
-            "versus accuracy relationship. This replaces the earlier 154-location snapshot and "
-            "matches Figure 2.9. Values rounded to 3 decimals. Source: "
-            "model_comparison_current/model_speckle.csv.")
-    return dict(id="S3", title="Table S3. Map speckle (neighbor-change) by embedding variant "
-                "(current 180-cell pipeline).", note=note, sources=["model_speckle.csv"], df=out)
+        "Valid pixel pairs": d.valid_pairs.astype("int64"),
+        "N cells": d.n_cells.astype("int64")})
+    note = ("Map speckle per source: neighbor-change is the fraction of horizontally-adjacent, "
+            "both-valid pixel pairs whose class differs, computed on the common 168-cell set (the "
+            "180 adjudicated cells minus the 12 cells where spec_all is entirely nodata), so the "
+            "reference, every embedding variant, and spec_all share the identical basis. Low is "
+            "smooth, high is per-pixel speckle. Replaces the earlier 180-cell, spec_all-free version "
+            "and now matches Figure 2.9. Values rounded to 3 decimals. Source: "
+            "neighbor_change_check/neighbor_change_168cells.csv.")
+    return dict(id="S3", title="Table S3. Map speckle (neighbor-change) by source "
+                "(common 168-cell set).", note=note,
+                sources=["neighbor_change_168cells.csv"], df=out)
 
 
 def s_design_5class_ci():

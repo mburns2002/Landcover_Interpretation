@@ -1,0 +1,5 @@
+crosswalk,code,cls,producers_accuracy,users_accuracy,reference_support,predicted_count,overall_accuracy
+a_hardcoded_dict,4,Urban,0.6883,0.3524,640922,1251660,0.6578
+a_hardcoded_dict,5,Water,0.9544,0.9212,1608619,1666574,0.6578
+b_class_crosswalk_csv,4,Urban,0.6883,0.3524,640922,1251660,0.6578
+b_class_crosswalk_csv,5,Water,0.9544,0.9212,1608619,1666574,0.6578

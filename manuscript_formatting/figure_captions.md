@@ -76,8 +76,11 @@ pixel pairs whose class differs), computed over all 180 current cells: v2 0.085,
 v5 0.093, v6 0.801. Baseline-preserving configurations (v2, v3, v5) produce contiguous patches, v4 is
 grainier, and v6 is salt-and-pepper. A 1 km scale bar is on the v2 panel. Source:
 `manuscript_formatting/figures/figure_2_9_speckle_crops.png` (and `.pdf`); build note in the same
-folder. Replaces the earlier crop from the 154-location snapshot. Table S3 (map speckle) still holds
-the earlier-snapshot neighbor-change values, so it is on a different basis until regenerated.
+folder. Replaces the earlier crop from the 154-location snapshot. Table S3 (map speckle) has since
+been regenerated on the common 168-cell set (reference, v2-v6, and spec_all together, source:
+`reports/neighbor_change_check/neighbor_change_168cells.csv`); its values differ slightly from the
+180-cell per-panel annotations quoted above, so the two are on different bases and should not be
+quoted interchangeably.
 
 ### Figure 2.10. Training-cap sensitivity for the change classes
 User's accuracy (UA) and producer's accuracy (PA) for the four change classes as the change-class

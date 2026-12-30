@@ -1,0 +1,4 @@
+inputs: same tiles as scripts/model_speckle.py full_neighbor_change() (data/raw/model_maps), same per-tile independence (no cross-tile joins), same both>0 validity mask applied in both directions.
+horizontal-only ranking (low to high speckle): ['v2', 'v3', 'v5', 'v4', 'v6']
+combined 4-neighbor ranking (low to high speckle): ['v2', 'v3', 'v5', 'v4', 'v6']
+ranking unchanged: True

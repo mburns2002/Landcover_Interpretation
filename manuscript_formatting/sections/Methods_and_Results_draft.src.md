@@ -254,7 +254,7 @@ indicates about commission or omission.]`
 The spatial-structure diagnostics (Table 9, Figure 9) and the neighbor-change speckle metric (Table
 S3, Figure 10) characterize the maps' spatial coherence. The interpreted reference has a mean patch
 size of 0.79 ha and Moran's I 0.75; among the sources, v6 is the outlier (mean patch 0.02 ha, Moran's
-I 0.08, neighbor-change 0.781), consistent with its per-pixel dot-product format, while v2, v3, and
+I 0.08, neighbor-change 0.799), consistent with its per-pixel dot-product format, while v2, v3, and
 v5 cluster near the reference scale. `[Interpretation: connect the spatial-structure ordering to the
 accuracy ordering and to the point that similar aggregate accuracy can hide different spatial
 predictions.]`
