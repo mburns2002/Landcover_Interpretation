@@ -101,3 +101,8 @@ reports/*_examples/
 
 # stray R default-device artifact
 Rplots.pdf
+
+# kept local-only, not pushed to the remote
+manuscript_formatting/sections/Methods_and_Results_draft.src.md
+manuscript_formatting/sections/draft/Methods_and_Results_draft.md
+manuscript_formatting/sections/draft/Methods_and_Results_draft.pdf
