@@ -1,0 +1,9 @@
+v2, common 168-cell set, total valid pixels = 19042687
+
+Fig. S2 commission claim check:
+  stable reference pixels predicted as Beaver:         1153684
+  stable reference pixels predicted as Insect/Disease: 659880
+  correctly identified Beaver pixels (diagonal):       2816
+  correctly identified Insect/Disease pixels:         6363
+  correct Beaver + Insect/Disease pixels:              9179
+  correct pixels, all four change classes (Harvest, Development, Beaver, Insect/Disease): 34440
