@@ -139,7 +139,11 @@ def main():
     ax.axhline(ref_i, ls="--", color="black", lw=1, label=f"interpreted ref ({ref_i:.2f})")
     ax.set_ylabel("Moran's I (Mean per Cell)", fontsize=12)
     ax.tick_params(labelsize=11)
-    ax.legend(fontsize=11)
+    # extra headroom above the tallest bar+error-bar (~0.87) so the legend sits in clear
+    # whitespace instead of overlapping a bar or error bar
+    top = max(m + e for m, e in zip(means, errs) if np.isfinite(m))
+    ax.set_ylim(0, top * 1.22)
+    ax.legend(fontsize=11, loc="upper right")
     ax.grid(False)                                      # gridlines removed
     # no title here (removed); no caption text block here (removed)
 

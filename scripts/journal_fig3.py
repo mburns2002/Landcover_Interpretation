@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""RSE Fig. 3: embedding feature configurations (v2-v6) -- journal version.
+"""RSE Fig. 3: embedding feature configurations (v2-v6) -- journal version (v2:
+legibility fix for "delta" text on hatched boxes).
 
 Does not edit scripts/build_embedding_configs_figure.py and does not touch its
-existing thesis output (manuscript_formatting/figures/figure_embedding_configs/*).
-Redirects that module's OUT global to a scratch directory before calling its own,
-unmodified main() -- then copies the result to paper_exports/figures/fig3.pdf and
-fig3.png.
-
-This figure already has no overall title or caption text (ax.axis("off"), pure
-schematic boxes/arrows/labels; the "Source embedding fields" / "Derived
-operations..." / "Feature configurations..." zone headers are diagram content,
-kept) and no gridlines are possible (axis off). The only change from the existing
-output is font embedding (pdf.fonttype=42) and the copy to the new
-filename/location.
+existing thesis output. Reuses its own, unmodified main() by temporarily
+redirecting its OUT global to a scratch directory, same as before. The only
+difference from a plain re-run: every ax.text() call whose string is exactly
+"delta" (the zone-B operation definition box, and the v2/v4 config-row blocks
+that also show "delta") gets a white background box behind it via a temporary
+monkeypatch of matplotlib.axes.Axes.text (restored immediately after), since
+bold black text directly on the orange/hatched change-color fill is hard to
+read where the hatch lines cross the glyphs. "dot" and all other labels are
+untouched -- the patch only fires on an exact "delta" string match.
 
 Usage:
     python scripts/journal_fig3.py
@@ -26,11 +25,21 @@ import tempfile
 import matplotlib
 matplotlib.rcParams["pdf.fonttype"] = 42
 matplotlib.rcParams["ps.fonttype"] = 42
+import matplotlib.axes
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_embedding_configs_figure as becf
 
 OUT = "paper_exports/figures"
+
+_orig_text = matplotlib.axes.Axes.text
+
+
+def _patched_text(self, x, y, s, *args, **kwargs):
+    if s == "delta" and "bbox" not in kwargs:
+        kwargs["bbox"] = dict(boxstyle="round,pad=0.15", facecolor="white",
+                              edgecolor="none", alpha=0.85)
+    return _orig_text(self, x, y, s, *args, **kwargs)
 
 
 def main():
@@ -38,7 +47,11 @@ def main():
     scratch = tempfile.mkdtemp(prefix="fig3_")
     becf.OUT = scratch
 
-    becf.main()
+    matplotlib.axes.Axes.text = _patched_text
+    try:
+        becf.main()
+    finally:
+        matplotlib.axes.Axes.text = _orig_text
 
     shutil.copyfile(os.path.join(scratch, "figure_2_3_embedding_configs.pdf"), os.path.join(OUT, "fig3.pdf"))
     shutil.copyfile(os.path.join(scratch, "figure_2_3_embedding_configs.png"), os.path.join(OUT, "fig3.png"))
