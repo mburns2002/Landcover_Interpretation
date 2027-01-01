@@ -1,0 +1,7 @@
+All-Stable baseline OA (majority-class fraction of the reference), same 168-cell set, per source:
+v2: 0.9849
+v3: 0.9849
+v4: 0.9849
+v5: 0.9849
+v6: 0.9849
+spec_all: 0.9847

@@ -163,16 +163,17 @@ def main():
                             "macro_F1_95ci": "macro-F1 95% CI", "mean_IoU": "mean IoU",
                             "mean_IoU_95ci": "mean IoU 95% CI"})
     path = os.path.join(OUT, "table_s2_5class_ci_168.csv")
-    df.to_csv(path, index=False)
+    df.to_csv(path, index=False)   # strict CSV only -- no trailing notes, so it renders cleanly on GitHub
 
-    with open(path, "a") as fh:
-        fh.write("\n")
-        fh.write("# note: all-Stable baseline OA (majority-class fraction of the reference), "
+    note_path = os.path.join(OUT, "table_s2_5class_ci_168_baseline_note.txt")
+    with open(note_path, "w") as fh:
+        fh.write("All-Stable baseline OA (majority-class fraction of the reference), "
                  "same 168-cell set, per source:\n")
         for src, b in baseline_rows:
-            fh.write(f"# {src}: {b}\n")
+            fh.write(f"{src}: {b}\n")
 
     print(f"\nwrote {path}")
+    print(f"wrote {note_path}")
     print(df.to_string(index=False))
     print("\nbaseline OA per source:", baseline_rows)
 
